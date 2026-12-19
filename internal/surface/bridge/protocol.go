@@ -107,6 +107,19 @@ type (
 		Pin   *bool   `json:"pin"`
 		Color *string `json:"color"`
 		Title *string `json:"title"`
+		// Paging is a book's: "single" or "" (every page), as v sets it.
+		Paging *string `json:"paging"`
+		// Worktree and Base are a diff note's: the worktree whose files it
+		// lists and what it is compared with, as enter and b set them; ""
+		// gives the choice back.
+		Worktree *string `json:"worktree"`
+		Base     *string `json:"base"`
+	}
+	diffPageParams struct {
+		Note  string `json:"note"`
+		File  string `json:"file"`
+		Where string `json:"where"` // "" committed since the base, "uncommitted" or "untracked"
+		Page  int    `json:"page"`  // from 0
 	}
 	orderParams struct {
 		Tab   string   `json:"tab"`

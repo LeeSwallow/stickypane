@@ -123,6 +123,19 @@ type (
 		Pin   *bool   `json:"pin,omitempty"`
 		Color *string `json:"color,omitempty"`
 		Title *string `json:"title,omitempty"`
+		// Paging is a book's: "single" or "" (every page).
+		Paging *string `json:"paging,omitempty"`
+		// Worktree and Base are a diff note's: the worktree whose files
+		// it lists and what it is compared with; "" gives the choice back.
+		Worktree *string `json:"worktree,omitempty"`
+		Base     *string `json:"base,omitempty"`
+	}
+	// DiffPageParams is diff.page: one page of one changed file's diff.
+	DiffPageParams struct {
+		Note  string `json:"note"`
+		File  string `json:"file"`
+		Where string `json:"where"` // "" committed, "uncommitted" or "untracked"
+		Page  int    `json:"page"`
 	}
 	OrderParams struct {
 		Tab   string   `json:"tab"`
@@ -227,9 +240,22 @@ func (p *ProjectService) Act(ctx context.Context, a ActParams) (json.RawMessage,
 	return p.call(ctx, bridgeclient.MethodAct, a)
 }
 
-// Arrange is note.arrange: open, size, rows, pin, colour, title.
+// Arrange is note.arrange: open, size, rows, pin, colour, title, paging,
+// and a diff note's worktree and base.
 func (p *ProjectService) Arrange(ctx context.Context, a ArrangeParams) (json.RawMessage, error) {
 	return p.call(ctx, bridgeclient.MethodArrange, a)
+}
+
+// DiffPage is diff.page: the lines of one file a diff note lists, a page
+// at a time. A stickypane older than the method answers that it knows
+// none by that name.
+func (p *ProjectService) DiffPage(ctx context.Context, d DiffPageParams) (json.RawMessage, error) {
+	return p.call(ctx, bridgeclient.MethodDiffPage, d)
+}
+
+// DiffPR is diff.pr: the pull request of the worktree a diff note shows.
+func (p *ProjectService) DiffPR(ctx context.Context, note string) (json.RawMessage, error) {
+	return p.call(ctx, bridgeclient.MethodDiffPR, map[string]string{"note": note})
 }
 
 // Order is tab.order.

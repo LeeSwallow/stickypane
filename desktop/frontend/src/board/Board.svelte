@@ -310,6 +310,11 @@
   const locate = (name: string) => (board ? locateIn(board.tabs, name) : null)
 
   const ctx: BoardCtx = {
+    diff: {
+      page: (note, file, where, page) => api.diffPage({ note, file, where, page }),
+      pr: (note) => api.diffPR(note).then((r) => r.pr),
+      refresh: () => void refresh(),
+    },
     find: (link) => (board ? findNote(board.tabs, resolveLink(link, files)) : null),
     navigate(link) {
       const name = resolveLink(link, files)
@@ -540,6 +545,10 @@
       case 'page':
         if (!note?.pages?.length) return
         ctx.flip(note.name, a.delta)
+        break
+      case 'paging':
+        if (!note?.pages?.length || note.error) return
+        ctx.arrange(note.name, { paging: note.paging === 'single' ? '' : 'single' })
         break
       case 'tab':
         if (!board.tabs[a.index]) return

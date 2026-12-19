@@ -6,6 +6,7 @@
 import { Call, Events } from '@wailsio/runtime'
 import { home, project } from '../lib/shell'
 import type { Action, ArrangePatch, Board } from '../board/model'
+import type { DiffPage, DiffPR } from '../shapes/data'
 
 export interface Status {
   window: number
@@ -27,6 +28,10 @@ export interface BoardApi {
   arrange(p: { note: string } & ArrangePatch): Promise<unknown>
   order(tab: string, order: string[]): Promise<unknown>
   open(note: string): Promise<unknown>
+  /** diff.page: page (from 0) of the lines of one file a diff note lists */
+  diffPage(p: { note: string; file: string; where: string; page: number }): Promise<DiffPage>
+  /** diff.pr: the pull request of the worktree a diff note shows, or none */
+  diffPR(note: string): Promise<{ pr: DiffPR | null }>
   pin(on: boolean): Promise<unknown>
   /** makeBoard runs the app's stickypane init in a folder that had no board, its welcome note in lang (the window's language), and opens it */
   makeBoard(lang: string): Promise<void>
@@ -40,6 +45,8 @@ export const boardService: BoardApi = {
   arrange: (p) => Call.ByName(project('Arrange'), p),
   order: (tab, order) => Call.ByName(project('Order'), { tab, order }),
   open: (note) => Call.ByName(project('Open'), note),
+  diffPage: (p) => Call.ByName(project('DiffPage'), p) as Promise<DiffPage>,
+  diffPR: (note) => Call.ByName(project('DiffPR'), note) as Promise<{ pr: DiffPR | null }>,
   pin: (on) => Call.ByName(project('Pin'), on),
   makeBoard: (lang) => Call.ByName(project('MakeBoard'), lang) as Promise<void>,
   prefs: () => Call.ByName(home('Prefs')) as Promise<{ hotkey?: string; mode?: string; language?: string; motion?: string }>,

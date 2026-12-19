@@ -8,6 +8,7 @@
   import Chart from './Chart.svelte'
   import Chat from './Chat.svelte'
   import Checklist from './Checklist.svelte'
+  import Diff from './Diff.svelte'
   import Form from './Form.svelte'
   import Html from './Html.svelte'
   import Kanban from './Kanban.svelte'
@@ -38,6 +39,8 @@
   <Script {note} />
 {:else if note.kind === 'api'}
   <Api {note} />
+{:else if note.kind === 'diff'}
+  <Diff {note} />
 {:else if note.kind === 'html'}
   <Html {note} />
 {:else}

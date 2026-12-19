@@ -50,6 +50,8 @@ type server struct {
 	live   sync.Mutex // guards ending and scripts
 	ending bool       // the session is over: a script that starts now is stopped
 	script map[*runner.Run]struct{}
+
+	diffs diffCache // what the diff notes last read of git
 }
 
 // Serve answers the requests read from in on out, and tells out of every
@@ -173,6 +175,7 @@ var methods = map[string]func(s *server, params json.RawMessage) (any, error){
 	"note.open":    (*server).noteOpen,
 	"settings.get": (*server).settingsGet,
 	"settings.set": (*server).settingsSet,
+	"diff.page":    (*server).diffPage,
 }
 
 // long are the methods that are answered when they are done, while the
@@ -180,6 +183,7 @@ var methods = map[string]func(s *server, params json.RawMessage) (any, error){
 var long = map[string]func(s *server, params json.RawMessage) (any, error){
 	"note.run":  (*server).noteRun,
 	"note.send": (*server).noteSend,
+	"diff.pr":   (*server).diffPR,
 }
 
 // handle answers one line.
@@ -624,9 +628,10 @@ type drawing struct {
 func (s *server) drawn(b store.Board) drawing {
 	d := drawing{notes: map[string]Note{}, json: map[string][]byte{}}
 	views := b.Settings.Views()
+	wts := s.worktrees(b)
 	for _, t := range b.Tabs {
 		for _, n := range inOrder(t, b.Settings, views) {
-			note := s.note(t.Name, n, views)
+			note := s.note(t.Name, n, views, wts)
 			raw, _ := json.Marshal(note)
 			d.order = append(d.order, n.Name)
 			d.notes[n.Name], d.json[n.Name] = note, raw

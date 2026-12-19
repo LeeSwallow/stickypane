@@ -44,6 +44,8 @@ export function live(url: string) {
       arrange: (p) => rpc('note.arrange', p),
       order: (tab, order) => rpc('tab.order', { tab, order }),
       open: (note) => rpc('note.open', { note }),
+      diffPage: (p) => rpc('diff.page', p),
+      diffPR: (note) => rpc('diff.pr', { note }),
       async makeBoard() {
         await post('/init')
       },

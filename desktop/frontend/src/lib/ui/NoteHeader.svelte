@@ -363,6 +363,23 @@
     .summary {
       display: none;
     }
+    /* a narrow book keeps its state and its pages: the pages take a
+       line of their own when the first has no room, never the border */
+    .head:has(.pager) {
+      flex-wrap: wrap;
+      row-gap: var(--space-1);
+    }
+    .head:has(.pager) .title {
+      max-width: 100%;
+    }
+    .head:has(.pager) .pager {
+      max-width: 100%;
+      margin-left: auto;
+    }
+    .head:has(.pager) select.page {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
   }
   /* a very narrow note gives its title the line; its controls come back
      when it is pointed at or holds the focus */

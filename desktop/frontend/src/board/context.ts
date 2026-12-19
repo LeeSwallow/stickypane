@@ -8,6 +8,17 @@ import type { Action } from './model'
 import type { ArrangePatch, Note } from './model'
 import type { Manage, Request } from './manage'
 import { NOTE_NAMES, type Palette } from '../lib/theme/palette'
+import type { DiffPage, DiffPR } from '../shapes/data'
+
+/** What a diff note asks beyond its Data: git is read on the board's side, never here. */
+export interface DiffCtx {
+  /** diff.page: page (from 0) of one changed file's lines */
+  page(note: string, file: string, where: string, page: number): Promise<DiffPage>
+  /** diff.pr: the pull request of the worktree shown, or null */
+  pr(note: string): Promise<DiffPR | null>
+  /** read the board again: git changes no file the board watches */
+  refresh(): void
+}
 
 export const boardContext = Symbol('stickypane.board')
 
@@ -18,7 +29,9 @@ export interface BoardCtx {
   navigate(link: string): void
   /** note.act on a note, with its version */
   act(note: Note, action: Action): Promise<void>
-  /** note.arrange: open, size, rows, pin, colour, title */
+  /** a diff note's lines, pull request and reload; a window without them lists the files only */
+  diff?: DiffCtx
+  /** note.arrange: open, size, rows, pin, colour, title, a book's paging, a diff note's worktree and base */
   arrange(note: string, patch: ArrangePatch): Promise<void>
   zoom(name: string): void
   back(): void
