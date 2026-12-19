@@ -22,7 +22,7 @@ const data: DiffData = {
   worktrees: [
     { name: 'main', path: '/repo', base: 'main', files: 0, add: 0, del: 0, current: true },
     { name: 'chart', path: '/wt/chart', base: 'main', files: 2, add: 6, del: 1 },
-    { name: 'fix-login', path: '/wt/fix-login', base: 'main', files: 1, add: 1, del: 0 },
+    { name: 'fix-login', path: '/wt/fix-login', base: 'main', files: 1, add: 1, del: 0, pending: 3 },
     { name: 'old', path: '/wt/old', base: 'main', files: 0, add: 0, del: 0, closed: true },
   ],
   overlaps: [{ path: 'main.go', by: ['chart', 'fix-login'] }],
@@ -71,6 +71,8 @@ it('lists the worktrees, the file two of them changed and the chosen one’s fil
   expect(rows[1].getAttribute('aria-pressed')).toBe('true')
   expect(rows[1].textContent).toContain('2 files')
   expect(rows[2].textContent).toContain('1 file')
+  expect(rows[2].textContent).toContain('3 not committed') // what an agent at work has not committed
+  expect(rows[1].textContent).not.toContain('not committed')
   expect(rows[0].textContent).toContain('here')
   expect(rows[3].disabled).toBe(true)
   expect(rows[3].textContent).toContain('closed')

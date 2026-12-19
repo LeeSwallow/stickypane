@@ -44,6 +44,8 @@ export interface DiffWorktree {
   files: number
   add: number
   del: number
+  /** files changed and not committed yet; none when 0 */
+  pending?: number
   closed?: boolean
   current?: boolean
   error?: string
