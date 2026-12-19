@@ -50,8 +50,8 @@ func (f File) Counts() (add, del int) {
 	return add, del
 }
 
-// Worktree is a row of the list page: a worktree of the repository and
-// what changed in it since its base.
+// Worktree is a row of the list page: a worktree of the repository, what
+// it committed since its base, and how many files it has not committed.
 type Worktree struct {
 	Name    string `json:"name"` // its branch, or its folder's name when HEAD is detached
 	Path    string `json:"path"`
@@ -59,13 +59,14 @@ type Worktree struct {
 	Files   int    `json:"files"`
 	Add     int    `json:"add"`
 	Del     int    `json:"del"`
+	Pending int    `json:"pending,omitempty"` // files changed and not committed yet, those git does not track among them
 	Closed  bool   `json:"closed,omitempty"`  // git lists it, but its folder is gone
 	Current bool   `json:"current,omitempty"` // the board runs in it
 	Err     string `json:"error,omitempty"`   // why its changes could not be read
 }
 
-// Overlap is a file that more than one worktree changed: where a merge
-// may conflict.
+// Overlap is a file that more than one worktree changed, committed or
+// not: where a merge may conflict.
 type Overlap struct {
 	Path string   `json:"path"`
 	By   []string `json:"by"`

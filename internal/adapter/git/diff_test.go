@@ -114,6 +114,23 @@ func TestChangesSinceTheBase(t *testing.T) {
 	}
 }
 
+func TestPendingPathsAreWhatPendingLists(t *testing.T) {
+	_, wt := repo(t)
+	list, err := Pending(wt)
+	if err != nil {
+		t.Fatal(err)
+	}
+	paths, err := PendingPaths(wt)
+	if err != nil || len(paths) != len(list) {
+		t.Fatalf("PendingPaths = %q, %v; Pending = %+v", paths, err, list)
+	}
+	for _, c := range list {
+		if !slices.Contains(paths, c.Path) {
+			t.Errorf("PendingPaths %q lacks %s", paths, c.Path)
+		}
+	}
+}
+
 func TestPendingChanges(t *testing.T) {
 	_, wt := repo(t)
 	list, err := Pending(wt)

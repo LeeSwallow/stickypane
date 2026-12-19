@@ -557,6 +557,7 @@
   "diff.none": "No changes",
   "diff.noWorktrees": "No git worktrees here",
   "diff.overlap": "changed in {by}",
+  "diff.pending": "{n} not committed",
   "diff.where.uncommitted": "uncommitted",
   "diff.where.untracked": "untracked",
   "diff.binary": "Binary file",

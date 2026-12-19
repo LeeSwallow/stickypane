@@ -105,6 +105,24 @@ func Pending(dir string) ([]Change, error) {
 	return list, nil
 }
 
+// PendingPaths are the paths Pending lists, read in one run of git: the
+// tracked files changed since HEAD and the files git does not track. It is
+// what the list of worktrees needs of every worktree, where Pending's
+// counts are read only for the one shown.
+func PendingPaths(dir string) ([]string, error) {
+	out, err := run(dir, "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames")
+	if err != nil {
+		return nil, err
+	}
+	var paths []string
+	for _, e := range strings.Split(string(out), "\x00") {
+		if len(e) > 3 { // "XY path"
+			paths = append(paths, e[3:])
+		}
+	}
+	return paths, nil
+}
+
 // changes reads what `git diff <what>` changed, by name and by count.
 func changes(dir, what, where string) ([]Change, error) {
 	names, err := run(dir, diffArgs("--name-status", what)...)

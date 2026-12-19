@@ -18,7 +18,8 @@ import (
 
 // Book is what the pages of the diff note are made from: the list, and the
 // chosen worktree with its base and its changed files, those committed
-// since the base first, then those not committed yet.
+// since the base first, then those not committed yet. The list counts
+// both for every worktree.
 type Book struct {
 	Overview diff.Overview
 	Path     string // the chosen worktree's folder; "" when there is none
@@ -72,6 +73,11 @@ func Read(dir, chosen, base string) (Book, error) {
 		if row.Current {
 			current = row.Name
 		}
+		touch := func(path string) {
+			if !slices.Contains(by[path], row.Name) {
+				by[path] = append(by[path], row.Name)
+			}
+		}
 		if !row.Closed && base != "" {
 			changes, err := git.Changes(w.Path, base)
 			if err != nil {
@@ -80,7 +86,17 @@ func Read(dir, chosen, base string) (Book, error) {
 			changed[row.Name] = changes
 			for _, c := range changes {
 				row.Files, row.Add, row.Del = row.Files+1, row.Add+c.Add, row.Del+c.Del
-				by[c.Path] = append(by[c.Path], row.Name)
+				touch(c.Path)
+			}
+		}
+		// What is not committed yet is where an agent at work is: it counts
+		// in the row, and in the files two worktrees changed.
+		if !row.Closed {
+			if paths, err := git.PendingPaths(w.Path); err == nil {
+				row.Pending = len(paths)
+				for _, p := range paths {
+					touch(p)
+				}
 			}
 		}
 		b.Overview.Worktrees = append(b.Overview.Worktrees, row)

@@ -26,7 +26,7 @@
 | 책(폴더 안 폴더)과 페이지 넘기기 | `,` `.` `<` `>` | 모든 쪽을 쪽 이름 줄 아래에 차례로 그린다. `‹ 2 / 5 ›`, `[` `]`, `,` `.`, 스와이프, 페이지 이름 목록은 그 쪽으로 옮겨 간다 ([03 §3.7](03-design-system.md#37-노트-크기--크게-보기--페이지)) | ✅ | `board.load` 노트의 `pages` |
 | 책을 한 쪽씩 | `v` | `v`, ⋯ "한 페이지씩"/"모든 페이지". `paging: single`이면 한 쪽과 `‹ n / N ›`만 | ✅ | `board.load` 책의 `paging`, `note.arrange {paging}` |
 | 워크트리 책의 상태 | `stickypane worktree list` | `worktrees/`의 책 머리에 배지: 일하는 중(git `locked`), 기다리는 중 (n)(답 없는 form), 열림, 닫힘. 계산은 bridge가 한다(`worktree.List`) | ↗ | `board.load` 책의 `state`, `waiting` |
-| 워크트리가 바꾼 것 (diff 노트) | `enter`로 워크트리, `b`로 기준, `,` `.`로 파일, `r`로 다시 읽기 | 워크트리 줄을 누르면 그 워크트리, "기준"을 누르면 기준을 고친다. 두 워크트리가 같이 바꾼 파일은 ⚠, 파일을 누르면 그 줄이 색으로 펼쳐지고 400줄씩 "더 보기". ⟳는 git을 다시 읽는다. 앱은 git을 부르지 않는다 | ✅ | `board.load` diff 노트의 `data`(목록만), `diff.page`, `diff.pr`, `note.arrange {worktree, base}` |
+| 워크트리가 바꾼 것 (diff 노트) | `enter`로 워크트리, `b`로 기준, `,` `.`로 파일, `r`로 다시 읽기 | 워크트리 줄을 누르면 그 워크트리, "기준"을 누르면 기준을 고친다. 워크트리 줄은 커밋한 파일·줄 수와 커밋 전 파일 수를 보이고, 두 워크트리가 같이 바꾼 파일(커밋 전도)은 ⚠, 파일을 누르면 그 줄이 색으로 펼쳐지고 400줄씩 "더 보기". ⟳는 git을 다시 읽는다. 앱은 git을 부르지 않는다 | ✅ | `board.load` diff 노트의 `data`(목록만), `diff.page`, `diff.pr`, `note.arrange {worktree, base}` |
 | 연결된 파일(심볼릭 링크) | `show <path>`, `link` | 그대로 보이고, 노트 머리에 🔗와 실제 경로 툴팁 | ✅ | `board.load` 노트의 `linked`, `target` |
 | 숨김: `.trash`, `archive/`, `ignore` | — | 같은 규칙(bridge가 이미 걸러 준다) | ✅ | — |
 | 읽을 수 없는 노트 | 자동 | 노트 안에 "이 노트를 보여 줄 수 없어요: …", 편집 동작은 막힘 | ✅ | 노트의 `error` |

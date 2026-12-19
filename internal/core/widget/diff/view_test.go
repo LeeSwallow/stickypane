@@ -72,7 +72,7 @@ func TestListShowsWorktreesOverlapsAndThePullRequest(t *testing.T) {
 		Worktrees: []Worktree{
 			{Name: "main", Base: "main", Current: true},
 			{Name: "feat/chart-ui", Base: "main", Files: 7, Add: 128, Del: 41},
-			{Name: "refactor/widget", Base: "main", Files: 3, Add: 22, Del: 19},
+			{Name: "refactor/widget", Base: "main", Files: 3, Add: 22, Del: 19, Pending: 2},
 			{Name: "gone", Closed: true},
 			{Name: "lost", Base: ""},
 		},
@@ -85,7 +85,8 @@ func TestListShowsWorktreesOverlapsAndThePullRequest(t *testing.T) {
 	out = ansi.Strip(out)
 	for _, want := range []string{
 		"▸ feat/chart-ui  main…  7 files  +128 −41",
-		"  refactor/widget  main…  3 files  +22 −19",
+		"▸ feat/chart-ui  main…  7 files  +128 −41\n", // nothing not committed: the line ends there
+		"  refactor/widget  main…  3 files  +22 −19  2 not committed",
 		"  gone  closed",
 		"  lost  no base: b chooses one",
 		"⚠ internal/core/widget/chart/view.go",

@@ -72,6 +72,9 @@ func diffCmd(verb string) func(env, []string) error {
 			case w.Err != "":
 				state = w.Err
 			}
+			if w.Pending > 0 {
+				state += fmt.Sprintf("\t%d uncommitted", w.Pending)
+			}
 			fmt.Fprintf(tw, "%s\t%s\t%d\t+%d\t-%d\t%s\n", w.Name, w.Base, w.Files, w.Add, w.Del, state)
 		}
 		tw.Flush()

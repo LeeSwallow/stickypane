@@ -152,8 +152,10 @@
               {:else if w.error}
                 <span class="faint bad">{w.error}</span>
               {:else if !w.base}
+                {#if w.pending}<span class="tag">{$tr('diff.pending', { n: w.pending })}</span>{/if}
                 <span class="faint">{$tr('diff.noBase')}</span>
               {:else}
+                {#if w.pending}<span class="tag">{$tr('diff.pending', { n: w.pending })}</span>{/if}
                 <span class="faint">{counts(w)}</span>
                 <span class="num"><b class="add">+{w.add}</b> <b class="del">−{w.del}</b></span>
               {/if}
