@@ -43,6 +43,8 @@ const (
 	MethodOpen       = "note.open"
 	MethodSettings   = "settings.get"
 	MethodSetSetting = "settings.set"
+	MethodDiffPage   = "diff.page"
+	MethodDiffPR     = "diff.pr"
 )
 
 // MethodRestarted is the notification the client itself sends after it

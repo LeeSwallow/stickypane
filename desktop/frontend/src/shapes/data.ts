@@ -36,6 +36,67 @@ export interface ChartData {
   points: ChartPoint[]
 }
 
+/** A row of a diff note's list (internal/core/widget/diff Worktree). */
+export interface DiffWorktree {
+  name: string
+  path: string
+  base?: string
+  files: number
+  add: number
+  del: number
+  closed?: boolean
+  current?: boolean
+  error?: string
+}
+/** One changed file (internal/adapter/git Change). */
+export interface DiffFile {
+  /** "A", "D", "M", "R", "C" or "T" */
+  status: string
+  old?: string
+  path: string
+  add: number
+  del: number
+  binary?: boolean
+  /** "" committed since the base, "uncommitted" or "untracked" */
+  where?: string
+}
+/** A diff note's Data: the list, never the lines (bridge DiffData). */
+export interface DiffData {
+  worktree: string
+  base: string
+  pinned: boolean
+  worktrees: DiffWorktree[]
+  overlaps: { path: string; by: string[] }[]
+  files: DiffFile[]
+  error?: string
+}
+export interface DiffLine {
+  /** " " kept, "+" added, "-" removed, "\\" no newline at the end */
+  op: string
+  text: string
+}
+/** What diff.page answers: one page of one file's lines (bridge DiffPage). */
+export interface DiffPage {
+  path: string
+  old?: string
+  status: string
+  where?: string
+  oldMode?: string
+  newMode?: string
+  similarity?: string
+  binary?: boolean
+  hunks: { header: string; lines: DiffLine[] }[]
+  page: number
+  pages: number
+  cut?: boolean
+}
+/** The pull request of a worktree's branch, as gh says it. */
+export interface DiffPR {
+  title: string
+  state: string
+  url: string
+}
+
 export interface LogData {
   lines: string[]
 }

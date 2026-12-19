@@ -38,6 +38,26 @@ export function fakeProject(board: Board, mode: string, lang: string, start: Par
     arrange: (p) => kept('arrange', p),
     order: (tab, names) => kept('order', { tab, names }),
     open: async () => {},
+    // one page of a made-up file, so the diff note's lines can be seen
+    diffPage: async (q) => ({
+      path: q.file,
+      status: 'M',
+      where: q.where,
+      hunks: [
+        {
+          header: '@@ -1,3 +1,3 @@',
+          lines: [
+            { op: ' ', text: 'package main' },
+            { op: ' ', text: '' },
+            { op: '-', text: 'var gap = 1' },
+            { op: '+', text: 'var gap = 2' },
+          ],
+        },
+      ],
+      page: q.page,
+      pages: 1,
+    }),
+    diffPR: async () => ({ pr: null }),
     pin: (on) => kept('pin', on),
     makeBoard: async () => {},
     openSettings: async (section = 'board') => {

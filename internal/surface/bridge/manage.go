@@ -70,8 +70,9 @@ func (s *server) noteArrange(params json.RawMessage) (any, error) {
 		}
 		title = []string{"title=" + *p.Title}
 	}
-	if len(view)+len(title) == 0 {
-		return nil, badRequest("note.arrange needs one of open, size, rows, pin, color, paging or title")
+	choosing := p.Worktree != nil || p.Base != nil
+	if len(view)+len(title) == 0 && !choosing {
+		return nil, badRequest("note.arrange needs one of open, size, rows, pin, color, paging, title, worktree or base")
 	}
 	n, owner, err := s.find(p.Note)
 	if err != nil {
@@ -80,9 +81,15 @@ func (s *server) noteArrange(params json.RawMessage) (any, error) {
 	if p.Paging != nil && !owner.Book() {
 		return nil, badRequest(fmt.Sprintf("%s is no book: only a book has paging", p.Note))
 	}
+	if choosing {
+		if err := s.diffChoose(n, p.Worktree, p.Base); err != nil {
+			return nil, err
+		}
+	}
 	// A page is arranged by its book, by the book's folder name, but has
 	// its own title.
 	switch {
+	case len(view)+len(title) == 0:
 	case owner.Name == n.Name:
 		_, err = s.api.Set(n.Name, append(view, title...))
 	default:

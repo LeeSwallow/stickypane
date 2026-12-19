@@ -112,6 +112,10 @@ export interface ArrangePatch {
   title?: string
   /** a book's: "single", or "" for every page */
   paging?: string
+  /** a diff note's: the worktree whose files it lists, "" for the one the board is in */
+  worktree?: string
+  /** a diff note's: what the worktrees are compared with, "" for the default */
+  base?: string
 }
 
 /**

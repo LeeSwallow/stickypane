@@ -310,6 +310,11 @@
   const locate = (name: string) => (board ? locateIn(board.tabs, name) : null)
 
   const ctx: BoardCtx = {
+    diff: {
+      page: (note, file, where, page) => api.diffPage({ note, file, where, page }),
+      pr: (note) => api.diffPR(note).then((r) => r.pr),
+      refresh: () => void refresh(),
+    },
     find: (link) => (board ? findNote(board.tabs, resolveLink(link, files)) : null),
     navigate(link) {
       const name = resolveLink(link, files)

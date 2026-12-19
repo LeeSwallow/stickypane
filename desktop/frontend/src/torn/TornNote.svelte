@@ -169,6 +169,11 @@
   }
 
   const ctx: BoardCtx = {
+    diff: {
+      page: (note, file, where, page) => api.diffPage({ note, file, where, page }),
+      pr: (note) => api.diffPR(note).then((r) => r.pr),
+      refresh: () => void refresh(),
+    },
     find: (link) => (board ? findNote(board.tabs, resolveLink(link, files)) : null),
     // a link opens the note it names torn off too, beside this one
     navigate(link) {

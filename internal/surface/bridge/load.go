@@ -259,6 +259,10 @@ func (s *server) file(tab string, n, owner store.Note, v store.View) Note {
 	if k.Data != nil {
 		out.Data = data(n.Name, k.Data(n.Doc, s.api.Env()))
 	}
+	if s.isDiff(n) { // drawn from git, not from its file
+		d, summary := s.diffData(n)
+		out.Data, out.Summary = data(n.Name, d), summary
+	}
 	return out
 }
 
