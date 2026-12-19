@@ -75,6 +75,7 @@
     "%d files": "%d개",
     "1 file": "1개",
     "uncommitted": "커밋 전",
+    "%d not committed": "커밋 전 %d개",
     "untracked": "추적 안 함",
     "the rest is not shown: it is over 1 MiB": "1 MiB를 넘어 나머지는 보이지 않아요",
     "base": "기준",

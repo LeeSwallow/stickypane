@@ -354,10 +354,11 @@ type: diff
 
 On the board it is a book shown one page at a time. The first page lists
 the worktrees (from `git worktree list`, so it works without the
-`worktrees` tab): each one's base and the files and lines it changed since
-(`git diff <base>...HEAD`), then every file two worktrees both changed,
-where a merge may conflict, and the pull request of the chosen worktree
-when `gh` knows one. Zoomed, `j` `k` choose a worktree, `enter` shows its
+`worktrees` tab): each one's base, the files and lines it committed since
+(`git diff <base>...HEAD`) and how many files it has not committed yet,
+then every file two worktrees both changed, committed or not, where a
+merge may conflict, and the pull request of the chosen worktree when `gh`
+knows one. Zoomed, `j` `k` choose a worktree, `enter` shows its
 files and `b` sets the base. Then each changed file is a page, turned with
 `,` and `.`: its status and counts (`R old → new`, `mode 100644 → 100755`,
 `binary`), then its hunks, added lines in green and removed ones in red.

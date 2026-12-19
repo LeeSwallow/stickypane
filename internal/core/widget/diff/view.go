@@ -187,13 +187,22 @@ func (l *List) row(w Worktree) string {
 	case w.Err != "":
 		return w.Err
 	case w.Base == "":
-		return l.env.T("no base: b chooses one")
+		return l.env.T("no base: b chooses one") + l.pending(w)
 	}
 	files := fmt.Sprintf(l.env.T("%d files"), w.Files)
 	if w.Files == 1 {
 		files = l.env.T("1 file")
 	}
-	return fmt.Sprintf("%s…  %s  +%d −%d", w.Base, files, w.Add, w.Del)
+	return fmt.Sprintf("%s…  %s  +%d −%d", w.Base, files, w.Add, w.Del) + l.pending(w)
+}
+
+// pending says how many files a worktree has not committed, or nothing
+// when it has none.
+func (l *List) pending(w Worktree) string {
+	if w.Pending == 0 {
+		return ""
+	}
+	return "  " + fmt.Sprintf(l.env.T("%d not committed"), w.Pending)
 }
 
 // Summary implements widget.Widget: how many files two worktrees changed.

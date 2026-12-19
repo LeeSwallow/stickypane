@@ -213,7 +213,7 @@ var tools = []tool{
 	},
 	{
 		Name:        "diff",
-		Description: "What the git worktrees changed, read from git; writes nothing. list: every worktree with the files and lines it changed and the files two of them changed, or with name the files that worktree changed, as JSON. show: one file's diff.",
+		Description: "What the git worktrees changed, read from git; writes nothing. list: every worktree with the files and lines it committed, how many files it has not committed (pending) and the files two of them changed, committed or not, or with name the files that worktree changed, as JSON. show: one file's diff.",
 		InputSchema: object([]string{"action"}, map[string]any{
 			"action":      map[string]any{"type": "string", "enum": []string{"list", "show"}},
 			"name":        str("The worktree, by its branch. Needed for show."),

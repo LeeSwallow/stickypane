@@ -96,6 +96,39 @@ func TestReadListsWorktreesAndWhatTwoOfThemChanged(t *testing.T) {
 	}
 }
 
+func TestWhatIsNotCommittedCountsInTheListAndInTheOverlaps(t *testing.T) {
+	main, a, b := repo(t)
+	write := func(in, name, text string) {
+		t.Helper()
+		if err := os.WriteFile(filepath.Join(in, name), []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(a, "wip.txt", "mine\n")                // b has one too, neither committed
+	write(b, "shared.go", "package x\n\n// b\n") // committed by b, and edited again
+	book, err := Read(main, "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	pending := map[string]int{}
+	for _, w := range book.Overview.Worktrees {
+		pending[w.Name] = w.Pending
+	}
+	if pending["main"] != 0 || pending["feat/a"] != 1 || pending["feat/b"] != 2 {
+		t.Errorf("not committed: %v, want main 0, feat/a 1, feat/b 2", pending)
+	}
+	if w := book.Overview.Worktrees[1]; w.Files != 2 {
+		t.Errorf("feat/a committed %d files: what is not committed is counted apart", w.Files)
+	}
+	got := map[string]string{}
+	for _, o := range book.Overview.Overlaps {
+		got[o.Path] = strings.Join(o.By, ",")
+	}
+	if len(got) != 2 || got["wip.txt"] != "feat/a,feat/b" || got["shared.go"] != "feat/a,feat/b" {
+		t.Errorf("Overlaps = %v: wip.txt is in both before either commits, and b is named once for shared.go", got)
+	}
+}
+
 func TestUncommittedChangesComeAfterTheCommittedOnes(t *testing.T) {
 	main, _, _ := repo(t)
 	book, err := Read(main, "feat/b", "")
